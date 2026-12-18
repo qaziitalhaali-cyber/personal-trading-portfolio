@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Warm Editorial Planner Palette (sourced from trade-detail-view.tsx) */
+:root {
+  --background: #f7f4ee;
+  --foreground: #241c15;
+  --card: #fdfcf9;
+  --card-foreground: #241c15;
+  --popover: #fdfcf9;
+  --popover-foreground: #241c15;
+  --primary: #5c3d24;
+  --primary-foreground: #fdfcf9;
+  --secondary: #efe9dc;
+  --secondary-foreground: #2c2219;
+  --muted: #f2ede2;
+  --muted-foreground: #6e6254;
+  --accent: #eae2d3;
+  --accent-foreground: #241c15;
+  --destructive: #b91c1c;
+  --destructive-foreground: #fdfcf9;
+  --border: #ddd3c2;
+  --input: #d4c8b4;
+  --ring: #785233;
+  --success: #15803d;
+  --warning: #b45309;
+  --radius: 0.25rem;
+}
+
+.dark {
+  --background: #141210;
+  --foreground: #f3ede2;
+  --card: #1b1815;
+  --card-foreground: #f3ede2;
+  --popover: #1b1815;
+  --popover-foreground: #f3ede2;
+  --primary: #d6bd96;
+  --primary-foreground: #171411;
+  --secondary: #26211c;
+  --secondary-foreground: #f0e9dd;
+  --muted: #221e1a;
+  --muted-foreground: #a59b8d;
+  --accent: #2b251f;
+  --accent-foreground: #f3ede2;
+  --destructive: #dc2626;
+  --destructive-foreground: #fdfcf9;
+  --border: #322b24;
+  --input: #3a322a;
+  --ring: #c9ae82;
+  --success: #34d399;
+  --warning: #f59e0b;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+  }
+}
