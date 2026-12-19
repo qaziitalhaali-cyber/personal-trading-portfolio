@@ -1,6 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { Activity, Award, BarChart3, Percent, Scale, Wallet } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Reveal } from "./fx/reveal";
+import { TiltCard } from "./fx/tilt-card";
+import { CountUp } from "./fx/count-up";
+import { SectionHeader } from "./section-header";
 import { formatCurrency, formatPercent, formatRMultiple } from "@/lib/utils";
 import type { PortfolioSectionConfig, PublicTradingStats } from "@/types/portfolio";
 
@@ -72,37 +75,41 @@ export function PerformanceSection({ section, stats }: PerformanceSectionProps) 
   }
 
   return (
-    <section id={section.id} className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="mb-8 space-y-2">
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{section.title}</h2>
-        {section.subtitle && <p className="text-sm text-muted-foreground">{section.subtitle}</p>}
-      </div>
+    <section id={section.id} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+      <SectionHeader title={section.title} subtitle={section.subtitle} icon={BarChart3} />
 
       {cards.length === 0 ? (
-        <div className="rounded border border-dashed p-10 text-center text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground sm:p-10">
           Performance metrics will appear automatically once trades are logged in your journal.
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card) => {
+        <div
+          className={`grid grid-cols-2 gap-3 sm:gap-4 ${cards.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            }`}
+        >
+          {cards.map((card, i) => {
             const Icon = card.icon;
             return (
-              <Card key={card.label} className="transition-colors hover:border-primary/45">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    {card.label}
-                  </CardTitle>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-sm border border-primary/20 bg-primary/10 text-primary">
-                    <Icon className="h-4 w-4" />
+              <Reveal key={card.label} delay={Math.min(i, 5) * 0.07} className="h-full">
+                <TiltCard className="surface h-full p-4 sm:p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <p className="min-w-0 text-[11px] font-medium uppercase leading-tight tracking-wider text-muted-foreground sm:text-xs">
+                      {card.label}
+                    </p>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="font-mono text-3xl font-bold tracking-tight">{card.value}</p>
+                  <p className="mt-4 font-mono text-2xl font-bold tracking-tight sm:text-3xl">
+                    <CountUp value={card.value} />
+                  </p>
                   {card.sub && (
-                    <p className="mt-1.5 text-xs text-muted-foreground">{card.sub}</p>
+                    <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground sm:text-xs">
+                      {card.sub}
+                    </p>
                   )}
-                </CardContent>
-              </Card>
+                </TiltCard>
+              </Reveal>
             );
           })}
         </div>

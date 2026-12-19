@@ -92,3 +92,98 @@
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
   }
 }
+
+/* ===== Portfolio UI polish (additive: colors/tokens untouched) ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+@layer components {
+  .surface {
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--card) 94%, white) 0%,
+        var(--card) 100%);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+      0 1px 2px color-mix(in srgb, var(--foreground) 8%, transparent),
+      0 14px 32px -16px color-mix(in srgb, var(--foreground) 28%, transparent);
+    transition: background-color 0.35s ease, border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .dark .surface {
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--card) 92%, var(--primary)) 0%,
+        var(--card) 100%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--primary) 12%, transparent),
+      0 18px 36px -18px rgba(0, 0, 0, 0.75);
+  }
+
+  .tilt-card {
+    position: relative;
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tilt-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--primary) 16%, transparent),
+        transparent 70%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover::after {
+    opacity: 1;
+  }
+
+  .tilt-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  }
+}
+
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-2%, 1.5%, 0);
+  }
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-drift {
+    animation: none;
+  }
+
+  .tilt-card {
+    transition: none;
+  }
+}

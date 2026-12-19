@@ -12,9 +12,9 @@ export function FooterContactSection({
 }) {
   return (
     <footer id={section?.id || "contact"} className="border-t bg-muted/20">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-14">
         {section?.enabled && (
-          <div className="mb-10 flex flex-col items-start justify-between gap-6 rounded border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="surface mb-10 flex flex-col items-start justify-between gap-5 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
             <div className="space-y-1.5">
               <h2 className="text-2xl font-bold tracking-tight">{section.title}</h2>
               {section.subtitle && (
@@ -23,9 +23,10 @@ export function FooterContactSection({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {settings.contact_email && (
-                <Button asChild>
+                <Button asChild className="max-w-full rounded-full">
                   <a href={`mailto:${settings.contact_email}`}>
-                    <Mail className="h-4 w-4" /> {settings.contact_email}
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{settings.contact_email}</span>
                   </a>
                 </Button>
               )}
